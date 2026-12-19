@@ -571,9 +571,9 @@ $('authForm').addEventListener('submit',async e=>{e.preventDefault();unlock();ke
 let firstAuth=true;
 if(fbOk)auth.onAuthStateChanged(user=>{
  unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];
- if(!user){gen++;UID=null;USER='';S.meds={};S.profile=null;S.logs={};S.ready=false;stopAlarm();care(false);showAuth();firstAuth=false;return}
+  if(!user){nativeSync(true);gen++;UID=null;USER='';S.meds={};S.profile=null;S.logs={};S.ready=false;stopAlarm();care(false);showAuth();firstAuth=false;return}
  UID=user.uid;USER=fromEmail(user.email);profFilled=false;$('auth').hidden=true;$('aPass').value='';$('aPass2').value='';
- if(firstAuth)$('start').classList.remove('off');firstAuth=false;
+ if(firstAuth){if(window.DawaNative){unlock();keepAwake()}else $('start').classList.remove('off')}firstAuth=false;
  startData();
  if(justUp){justUp=false;toast('تم إنشاء الحساب ✓');tab('meds');openMed()}
 });
@@ -608,7 +608,20 @@ function render(){
  const h=now.getHours();
  $('hello').textContent=(h<12?'صباح الخير':'مساء الخير')+'';
  if(!S.ready)return;
- renderToday(now);renderMeds();renderHist(now);fillProfile();updateAlarm();
+ renderToday(now);renderMeds();renderHist(now);fillProfile();updateAlarm();nativeSync();
+}
+/* ---------- Android app: hand the next 7 days of doses to the phone's alarm clock ---------- */
+let nativeLast='';
+function nativeSync(clear){
+ if(!window.DawaNative)return;const out=[];
+ if(!clear&&S.ready){const now=new Date(),groups={};
+  for(let i=0;i<7;i++){const day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
+   dosesFor(day).forEach(d=>{const at=new Date(day);at.setHours(...d.t.split(':').map(Number),0,0);
+    if(at<=now||status(d,day,now).s==='taken')return;
+    (groups[at.getTime()]=groups[at.getTime()]||[]).push(d.m.name+(d.dose?' ('+d.dose+')':''))})}
+  Object.keys(groups).sort((a,b)=>a-b).forEach(k=>out.push({at:+k,n:groups[k].join('، ')}))}
+ const j=JSON.stringify(out);if(j===nativeLast)return;nativeLast=j;
+ try{DawaNative.setAlarms(j)}catch(e){}
 }
 let askedProfile=false;
 
@@ -706,8 +719,8 @@ function fillProfile(){renderAcct();
 function take(key,on=true){
  const k=dkey(new Date());S.logs[k]=S.logs[k]||{date:k,taken:{}};
  if(on)S.logs[k].taken[key]=hm(new Date());else delete S.logs[k].taken[key];
- saveLog(k);if(on){toast('تم التسجيل ✓ بارك الله في صحتك');beep(880,.15)}
- updateAlarm();
+ saveLog(k);if(on){toast('تم التسجيل ✓ بارك الله في صحتك');beep(880,.15);try{window.DawaNative?.stop()}catch(e){}}
+ updateAlarm();nativeSync();
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;unlock();
