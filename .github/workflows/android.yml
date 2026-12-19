@@ -1,0 +1,60 @@
+name: Build Android app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Arrange project
+        run: |
+          set -e
+          P=app-build; J=$P/app/src/main/java/com/dawa/app; R=$P/app/src/main/res
+          mkdir -p $J $R/values $R/mipmap-xxxhdpi
+          cp AlarmActivity.java AlarmReceiver.java AlarmService.java Alarms.java BootReceiver.java MainActivity.java $J/
+          cp AndroidManifest.xml $P/app/src/main/
+          cp strings.xml $R/values/
+          cp icon-192.png $R/mipmap-xxxhdpi/ic_launcher.png
+          cp dawa.keystore $P/app/
+          cat > $P/settings.gradle <<'G'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "dawa"
+          include ":app"
+          G
+          echo "plugins { id 'com.android.application' version '8.5.2' apply false }" > $P/build.gradle
+          printf 'org.gradle.jvmargs=-Xmx2g\nandroid.useAndroidX=false\n' > $P/gradle.properties
+          cat > $P/app/build.gradle <<'G'
+          plugins { id 'com.android.application' }
+          android {
+            namespace 'com.dawa.app'
+            compileSdk 34
+            defaultConfig { applicationId 'com.dawa.app'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+            signingConfigs { fixed { storeFile file('dawa.keystore'); storePassword 'dawa-app'; keyAlias 'dawa'; keyPassword 'dawa-app' } }
+            buildTypes { release { minifyEnabled false; signingConfig signingConfigs.fixed } }
+            lint { checkReleaseBuilds false; abortOnError false }
+            compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+          }
+          G
+      - name: Build APK
+        run: |
+          gradle -p app-build assembleRelease --no-daemon
+          cp app-build/app/build/outputs/apk/release/app-release.apk dawa.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app
+          name: Dawa app
+          body: Download dawa.apk and install it on the phone.
+          files: dawa.apk
+          make_latest: true
