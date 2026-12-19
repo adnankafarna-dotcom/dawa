@@ -6,14 +6,17 @@
 <title>منبه الدواء</title>
 <meta name="description" content="منبه الدواء: تنظيم مواعيد الأدوية لكبار السن مع منبه بالصوت وسجل للجرعات.">
 <meta name="theme-color" content="#1a3fae">
+<meta name="color-scheme" content="only light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="منبه الدواء">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231f4fd1'/%3E%3Crect x='3' y='8' width='18' height='8' rx='4' transform='rotate(-35 12 12)' fill='white'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#f4f7fc,#0c1424);--card:light-dark(#fff,#15213a);--ink:light-dark(#10223f,#eef3fb);--mut:light-dark(#4d5f7c,#a9b7cf);
 --pri:light-dark(#1f4fd1,#6f96ff);--band:light-dark(#1a3fae,#14275e);--soft:light-dark(#e6eeff,#1c2c52);
 --acc:light-dark(#e2462a,#ff7a5c);--accs:light-dark(#ffe9e3,#3b1d18);--warn:light-dark(#b86a00,#ffbe55);--warns:light-dark(#fff3dc,#36290f);--line:light-dark(#d7e0ee,#2a3a5c)}
@@ -28,6 +31,21 @@ input,select,textarea{width:100%;min-height:52px;font-size:19px;padding:8px 14px
 label{display:block;font-weight:700;margin:14px 0 6px}
 .b-pri{background:var(--pri);color:#fff}.b-soft{background:var(--soft);color:var(--ink)}.b-acc{background:var(--acc);color:#fff}
 .b-ghost{background:transparent;color:var(--pri);border:2px solid var(--line)}
+.b-pri,.b-acc{box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.b-edit{background:var(--card);color:var(--pri);border:3px solid var(--pri)}
+.med-acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 18px}
+.med-acts button{min-height:64px;font-size:21px;border-radius:16px}
+.med-acts .b-pri{background:#1b8a3a}
+.med{grid-template-columns:none!important;display:block!important;padding:0!important;overflow:hidden}
+.med .mtop{display:flex;gap:14px;align-items:center;padding:16px 16px 10px}
+.med .mtop h3{font-size:24px}
+.med .minfo{padding:0 16px 12px;display:grid;gap:6px;font-size:19px}
+.med .minfo b{color:var(--mut);font-weight:700}
+.med .times{margin:0!important}
+.med .times span{font-size:20px;padding:4px 12px!important}
+.med .btns{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 16px;border-top:2px solid var(--line);background:var(--bg)}
+.med .btns button{min-height:56px;font-size:20px}
+@media(max-width:620px){nav.tabs .wrap{flex-wrap:wrap;gap:0;overflow:visible;padding:0 6px}nav.tabs button{flex:1 1 auto;font-size:18px;padding:0 10px}}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
 header.band{background:var(--band);color:#fff;padding:22px 0 26px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -224,6 +242,71 @@ nav.tabs .back{color:var(--ink);font-weight:800}
 .auth-box .note{text-align:center;margin-top:12px}
 .times-ed .tblock{display:grid;gap:8px;padding:10px;border:2px solid var(--line);border-radius:14px}
 .tdose{min-height:46px;font-size:17px}
+
+/* ===== caregiver area: clearer layout ===== */
+nav.tabs .wrap.topbar{display:flex;flex-wrap:nowrap;gap:10px;padding:10px 12px 6px;overflow:visible}
+nav.tabs .topbar .back{flex:1 1 auto;min-height:54px;font-size:19px;font-weight:800;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--ink);padding:0 12px}
+nav.tabs .topbar .out{flex:0 0 auto;background:var(--accs);color:var(--acc);border-color:transparent}
+nav.tabs .wrap.tabrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 12px 10px;overflow:visible}
+nav.tabs .tabrow button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;padding:6px 4px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:18px}
+nav.tabs .tabrow button i{font-style:normal;font-size:28px;line-height:1}
+nav.tabs .tabrow button span{font-weight:800}
+nav.tabs .tabrow button[aria-selected=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.carebtn{display:flex;align-items:center;gap:14px;width:100%;margin:36px 0 0;padding:14px 18px;min-height:76px;border-radius:18px;border:none;background:var(--pri);color:#fff;font-size:22px;font-weight:800;text-align:start;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.carebtn i{font-style:normal;font-size:32px}.carebtn span{display:grid;gap:2px}.carebtn small{font-size:16px;font-weight:500;opacity:.92}
+.med-acts{gap:12px;margin:4px 0 20px}
+.med-acts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:92px;font-size:21px;font-weight:800;border-radius:18px}
+.med-acts button i{font-style:normal;font-size:30px;line-height:1}
+.med-acts .b-pri{background:#15803d;color:#fff}.med-acts .b-acc{background:#dc2626;color:#fff}
+.med .mtop{align-items:flex-start;gap:14px;padding:16px 16px 8px}
+.med .pic{width:84px;height:84px;flex:none;border-radius:16px}
+.med .mt{min-width:0;flex:1;display:grid;gap:5px}
+.med .mt h3{font-size:23px;line-height:1.35;overflow-wrap:anywhere;margin:0 0 2px}
+.med .msub{font-size:18px;color:var(--mut)}.med .msub b{color:var(--ink)}
+.med .minfo{padding:4px 16px 14px}
+.med .times{display:flex;flex-wrap:wrap;gap:8px}
+.med .times span{background:var(--soft);color:var(--pri);font-size:20px;font-weight:800;padding:6px 14px!important;border-radius:12px}
+.med .btns button{min-height:58px;font-size:20px;font-weight:800;border-radius:14px}
+.med .btns .b-acc{background:#dc2626;color:#fff}
+
+/* وضوح أكبر لصفحات المرافق */
+svg.ic{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs .topbar .back{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;font-size:20px;color:#10223f;background:#e6edfb;border:2px solid #b9c8e6}
+nav.tabs .topbar .back svg.ic{width:26px;height:26px}
+nav.tabs .topbar .out{background:#dc2626;color:#fff;border-color:#dc2626;padding:0 16px}
+nav.tabs .tabrow button{min-height:84px;color:#10223f;border:2px solid #b9c8e6;font-size:20px}
+nav.tabs .tabrow button i svg.ic{width:34px;height:34px;color:#1f4fd1}
+nav.tabs .tabrow button[aria-selected=true] i svg.ic{color:#fff}
+main{padding-top:26px}
+.row-h h2{font-size:30px;font-weight:800;color:#10223f}
+.med-acts button{min-height:100px;font-size:23px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.med-acts button i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22)}
+.med-acts button i svg.ic{width:34px;height:34px;stroke-width:3.2;color:#fff}
+.med{border:2px solid #c9d5ea;box-shadow:0 2px 6px rgba(16,34,63,.08)}
+.med .mt h3{font-size:25px;font-weight:800;color:#10223f}
+.med .msub{font-size:20px;color:#26385a;font-weight:500}.med .msub b{color:#10223f;font-weight:800}
+.med .pill{width:84px;height:84px;border-radius:16px;display:grid;place-items:center;flex:none}
+.med .pill svg{width:60px;height:60px}
+.med .times span{background:#1f4fd1;color:#fff;font-size:21px}
+.med .btns{background:#f1f5fc}
+.med .btns button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:62px;font-size:21px}
+.med .btns .b-edit{background:#1f4fd1;color:#fff;border:none;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.med .btns svg.ic{width:26px;height:26px}
+.note,.card p{color:#26385a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .row-h h2,:root:not([data-theme=light]) .med .mt h3,:root:not([data-theme=light]) .med .msub,:root:not([data-theme=light]) .med .msub b{color:var(--ink)}:root:not([data-theme=light]) .med .btns{background:var(--bg)}:root:not([data-theme=light]) nav.tabs .tabrow button,:root:not([data-theme=light]) nav.tabs .topbar .back:not(.out){color:var(--ink);background:var(--card)}}
+:root[data-theme=dark] .row-h h2,:root[data-theme=dark] .med .mt h3,:root[data-theme=dark] .med .msub,:root[data-theme=dark] .med .msub b{color:var(--ink)}
+/* clearer text and buttons */
+:root{color-scheme:only light;--mut:#2c3c57;--line:#b3c3e0;--ink:#0b1a33}
+body{font-weight:500;-webkit-font-smoothing:antialiased}
+.hello,.date,.mode,.hx-day,.chip small,.carebtn small,.dose.taken{opacity:1}
+button{font-weight:800}
+.med,.dose,.card{border-width:2px}
+nav.tabs .tabrow button{font-size:21px;font-weight:800;color:#0b1a33;border-color:#8fa6d6}
+nav.tabs .tabrow button i svg.ic{width:38px;height:38px}
+.sec h2,.row-h h2{font-size:26px;font-weight:800;margin-top:8px}
+.sec{padding-top:14px}
+.next .when{color:#1a2b4a;font-weight:700}
+.dose .d,.med .msub{color:#1a2b4a}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -272,23 +355,26 @@ nav.tabs .back{color:var(--ink);font-weight:800}
 <main class="wrap" id="elder">
  <div class="row-h"><h2>أدوية اليوم</h2><span class="sum" id="sum"></span></div>
  <div class="list" id="todayList"></div>
- <button class="carebtn" id="careBtn">⚙ للمرافق: إضافة وحذف الأدوية والسجل والإعدادات</button>
+ <button class="carebtn" id="careBtn"><i>👤</i><span>صفحة المرافق<small>إضافة وحذف الأدوية · السجل · الإعدادات</small></span></button>
 </main>
 
 <div id="care" hidden>
 <nav class="tabs" aria-label="أقسام المرافق">
- <div class="wrap">
-  <button class="back" id="backBtn">→ رجوع</button>
-  <button data-t="meds" aria-selected="true">الأدوية</button>
-  <button data-t="hist" aria-selected="false">السجل</button>
-  <button data-t="acct" aria-selected="false">الحساب والإعدادات</button>
-  <button class="back" id="navOut">خروج ↩</button>
+ <div class="wrap topbar">
+  <button class="back" id="backBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 3.5l8.5 7.5M6 9.5V20h12V9.5M10 20v-5h4v5"/></svg><span>رجوع لصفحة المنبه</span></button>
+  <button class="back out" id="navOut"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M9.5 8 5.5 12l4 4M5.5 12H15"/></svg><span>خروج</span></button>
+ </div>
+ <div class="wrap tabrow">
+  <button data-t="meds" aria-selected="true"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 20.1a4.9 4.9 0 0 1-6.9-6.9l9.5-9.5a4.9 4.9 0 0 1 6.9 6.9zM8.4 8.4l7.2 7.2"/></svg></i><span>الأدوية</span></button>
+  <button data-t="hist" aria-selected="false"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></i><span>السجل</span></button>
+  <button data-t="acct" aria-selected="false"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 21a7.5 7.5 0 0 1 15 0"/></svg></i><span>الحساب</span></button>
  </div>
 </nav>
 <main class="wrap">
 
  <section class="sec on" id="s-meds">
-  <div class="row-h"><h2>الأدوية</h2><div class="row-b"><button class="b-pri" id="addMed">+ إضافة دواء</button><button class="b-acc" id="delOpen">🗑 حذف دواء</button></div></div>
+  <div class="row-h"><h2>الأدوية</h2></div>
+  <div class="med-acts"><button class="b-pri" id="addMed"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></i><span>إضافة دواء</span></button><button class="b-acc" id="delOpen"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg></i><span>حذف دواء</span></button></div>
   <div class="list" id="medList"></div>
  </section>
 
@@ -552,7 +638,7 @@ function dur(m){if(m<60)return m+' دقيقة';const h=Math.floor(m/60),r=m%60;r
 
 function renderMeds(){
  const ms=active().sort((a,b)=>(a.created||0)-(b.created||0));
- $('medList').innerHTML=ms.map(m=>`<div class="med">${medPic(m)}<div><h3 style="font-size:24px">${esc(m.name)}</h3><div class="note" style="font-size:18px">${esc([m.dose,m.note,m.days?.length&&m.days.length<7?m.days.map(i=>DAYS[i]).join('، '):'كل أيام الأسبوع'].filter(Boolean).join(' · '))}</div><div class="times">${(m.times||[]).map(t=>`<span>${esc(fmt12(t))}${m.doses?.[t]?' · '+esc(m.doses[t]):''}</span>`).join('')}</div></div><div class="btns"><button class="b-soft" data-edit="${esc(m.id)}">تعديل</button><button class="b-acc" data-del="${esc(m.id)}">🗑 حذف</button></div></div>`).join('')
+ $('medList').innerHTML=ms.map(m=>`<div class="med"><div class="mtop">${medPic(m)}<div class="mt"><h3>${esc(m.name)}</h3>${m.dose?`<div class="msub">💊 الجرعة: <b>${esc(m.dose)}</b></div>`:''}${m.note?`<div class="msub">📝 ${esc(m.note)}</div>`:''}<div class="msub">📅 ${esc(m.days?.length&&m.days.length<7?m.days.map(i=>DAYS[i]).join('، '):'كل يوم')}</div></div></div><div class="minfo"><div class="times">${(m.times||[]).map(t=>`<span>⏰ ${esc(fmt12(t))}${m.doses?.[t]?' · '+esc(m.doses[t]):''}</span>`).join('')}</div></div><div class="btns"><button class="b-edit" data-edit="${esc(m.id)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.5 8.5l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>تعديل</span></button><button class="b-acc" data-del="${esc(m.id)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg><span>حذف</span></button></div></div>`).join('')
   ||'<div class="empty-n">القائمة فارغة. اضغط «إضافة دواء».</div>';
 }
 
@@ -732,7 +818,7 @@ let ac=null,unlocked=false,tts=null;
 function unlock(){
  if(unlocked)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();unlocked=true}catch(e){}
 }
-$('startBtn').onclick=()=>{unlock();keepAwake();beep(660,.2);$('start').classList.add('off');toast('المنبه يعمل ✓ اترك الصفحة مفتوحة')};
+$('startBtn').onclick=()=>{unlock();keepAwake();bgStart();askNotif();beep(660,.2);$('start').classList.add('off');toast('المنبه يعمل ✓ اترك الصفحة مفتوحة')};
 function beep(f,len,at=0){if(!ac)return;const v=+(S.profile?.vol??0.8);const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.6,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.05)}
 function chime(){[784,988,1175,988,784,988,1175,1568].forEach((f,i)=>beep(f,.35,i*.28))}
 async function say(text){
@@ -741,6 +827,26 @@ async function say(text){
  try{const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
 }
 
+/* ---------- background: keep running with the screen off ---------- */
+function wavUrl(n,rate,f){const b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-32767,Math.min(32767,Math.round(f(i/rate)*32767))),true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+let bgA=null,quietUrl=null,toneUrl=null;
+function bgStart(){try{
+ if(!quietUrl)quietUrl=wavUrl(16000,8000,t=>Math.round(t*8000)%2?3e-5:-3e-5);
+ if(!toneUrl){const notes=[784,988,1175,988,784,988,1175,1568];toneUrl=wavUrl(22050*5,22050,t=>{let a=0;notes.forEach((f,i)=>{const d=t-i*.28;if(d>=0&&d<.4)a+=Math.sin(2*Math.PI*f*d)*Math.min(1,d/.02)*Math.exp(-d*9)});return a*.5})}
+ if(!bgA){bgA=new Audio();bgA.loop=true;bgA.setAttribute('playsinline','')}
+ if(!ringT){bgA.src=quietUrl;bgA.volume=1}bgA.play().catch(()=>{});
+ if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'منبه الدواء يعمل',artist:'اترك هذه الصفحة مفتوحة',artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'}]});
+}catch(e){}}
+function bgTone(on){if(!bgA)return;try{bgA.src=on?toneUrl:quietUrl;bgA.volume=on?Math.min(1,+(S.profile?.vol??0.8)):1;bgA.play().catch(()=>{})}catch(e){}}
+window.dawaBgState=()=>bgA?{playing:!bgA.paused,tone:bgA.src===toneUrl}:null;
+function askNotif(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
+async function notify(list){try{if(!('Notification' in window)||Notification.permission!=='granted')return;const r=await navigator.serviceWorker?.getRegistration();
+ const o={body:list.map(d=>d.m.name+(d.dose?' ('+d.dose+')':'')).join('، '),tag:'dawa',renotify:true,requireInteraction:true,vibrate:[600,300,600,300,600],icon:'icon-192.png',badge:'icon-192.png'};
+ if(r)await r.showNotification('💊 حان وقت الدواء',o);else new Notification('💊 حان وقت الدواء',o)}catch(e){}}
+async function closeNotif(){try{const r=await navigator.serviceWorker?.getRegistration();(await r?.getNotifications({tag:'dawa'}))?.forEach(n=>n.close())}catch(e){}}
+
 /* ---------- alarm ---------- */
 let current=[],ringT=null,ringN=0;
 function showAlarm(list,test){
@@ -748,10 +854,10 @@ function showAlarm(list,test){
  $('alList').innerHTML=list.map(d=>`<div class="al-item"><div class="al-top${photoUrl(d.m)?' hasPic':''}">${medPic(d.m)}<div><h3>${esc(d.m.name)}</h3><div class="d">${esc([d.dose,d.m.note,'الساعة '+fmt12(d.t)].filter(Boolean).join(' · '))}</div></div></div><div class="foot">${test?`<button class="al-ok" id="endTest">إيقاف التجربة</button>`:`<button class="al-ok" data-take="${esc(d.key)}">✓ شربت الدواء</button><button class="al-later" data-snooze="${esc(d.key)}">ذكّرني بعد ١٠ دقائق</button>`}</div></div>`).join('');
  if(test)$('endTest').onclick=()=>stopAlarm();
  $('alarm').classList.add('on');
- if(!ringT){ringN=0;const ring=()=>{chime();if(ringN++%4===0)say('حان وقت الدواء. '+current.map(d=>d.m.name+(d.dose?'، '+d.dose:'')).join('. و '))};ring();ringT=setInterval(ring,5000)}
+ if(!ringT){ringN=0;notify(list);bgTone(true);const ring=()=>{if(!bgA||bgA.paused)chime();if(ringN++%4===0)say('حان وقت الدواء. '+current.map(d=>d.m.name+(d.dose?'، '+d.dose:'')).join('. و '))};ring();ringT=setInterval(ring,5000)}
  document.title='🔔 حان وقت الدواء';
 }
-function stopAlarm(){$('alarm').classList.remove('on');clearInterval(ringT);ringT=null;current=[];document.title='منبه الدواء';try{tts?.stop();speechSynthesis.cancel()}catch(e){}}
+function stopAlarm(){$('alarm').classList.remove('on');const was=!!ringT;clearInterval(ringT);ringT=null;if(was){bgTone(false);closeNotif()}current=[];document.title='منبه الدواء';try{tts?.stop();speechSynthesis.cancel()}catch(e){}}
 function updateAlarm(){
  if(!S.ready)return;const now=new Date(),nm=now.getHours()*60+now.getMinutes();
  const due=dosesFor(now).filter(d=>{const st=status(d,now,now);if(st.s==='taken')return false;const diff=nm-mins(d.t);if(diff<0||diff>lateMin())return false;return !(snoozed[d.key]>Date.now())});
@@ -768,5 +874,6 @@ setInterval(tick,1000);tick();
 
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
