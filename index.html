@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منبه الدواء</title>
+<meta name="description" content="منبه الدواء: تنظيم مواعيد الأدوية لكبار السن مع منبه بالصوت وسجل للجرعات.">
+<meta name="theme-color" content="#1a3fae">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="منبه الدواء">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231f4fd1'/%3E%3Crect x='3' y='8' width='18' height='8' rx='4' transform='rotate(-35 12 12)' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7fc,#0c1424);--card:light-dark(#fff,#15213a);--ink:light-dark(#10223f,#eef3fb);--mut:light-dark(#4d5f7c,#a9b7cf);
+--pri:light-dark(#1f4fd1,#6f96ff);--band:light-dark(#1a3fae,#14275e);--soft:light-dark(#e6eeff,#1c2c52);
+--acc:light-dark(#e2462a,#ff7a5c);--accs:light-dark(#ffe9e3,#3b1d18);--warn:light-dark(#b86a00,#ffbe55);--warns:light-dark(#fff3dc,#36290f);--line:light-dark(#d7e0ee,#2a3a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:52px;padding:0 20px;font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+input,select,textarea{width:100%;min-height:52px;font-size:19px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+label{display:block;font-weight:700;margin:14px 0 6px}
+.b-pri{background:var(--pri);color:#fff}.b-soft{background:var(--soft);color:var(--ink)}.b-acc{background:var(--acc);color:#fff}
+.b-ghost{background:transparent;color:var(--pri);border:2px solid var(--line)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header.band{background:var(--band);color:#fff;padding:22px 0 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hello{font-size:22px;opacity:.9}
+.clock{font-size:clamp(48px,11vw,84px);font-weight:800;line-height:1;letter-spacing:1px}
+.date{font-size:20px;opacity:.85}
+.next{margin-top:20px;background:#fff;color:#10223f;border-radius:22px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.next .pill{width:76px;height:76px}
+.next h2{font-size:clamp(26px,5vw,38px)}
+.next .when{font-size:20px;color:#4d5f7c}
+.next.empty{grid-template-columns:minmax(0,1fr)}
+@media(max-width:620px){.next{grid-template-columns:auto minmax(0,1fr)}.next button{grid-column:1/-1}}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto}
+nav.tabs button{background:none;color:var(--mut);border-radius:0;border-bottom:4px solid transparent;flex:none;font-size:20px}
+nav.tabs button[aria-selected=true]{color:var(--pri);border-bottom-color:var(--pri)}
+main{padding:22px 0 60px}
+.sec{display:none}.sec.on{display:block}
+.row-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.row-h h2{font-size:28px}
+.list{display:grid;gap:12px}
+.dose{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.dose .t{font-size:28px;font-weight:800;min-width:3.4em;text-align:center}
+.dose h3{font-size:23px}.dose .d{color:var(--mut)}
+.dose.taken{opacity:.75}.dose.due{border-color:var(--warn);background:var(--warns)}.dose.missed{border-color:var(--acc);background:var(--accs)}
+.tag{display:inline-block;font-size:16px;font-weight:700;padding:2px 12px;border-radius:99px;margin-top:4px}
+.tag.taken{background:var(--soft);color:var(--pri)}.tag.due{background:var(--warn);color:#fff}.tag.missed{background:var(--acc);color:#fff}.tag.up{background:var(--soft);color:var(--mut)}
+@media(max-width:560px){.dose{grid-template-columns:auto minmax(0,1fr)}.dose .act{grid-column:1/-1}.dose .act button{width:100%}}
+.pill{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}
+.pill svg{width:60%;height:60%}
+.med{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.med .times{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.med .times span{background:var(--soft);border-radius:10px;padding:2px 10px;font-weight:700}
+.med .btns{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:560px){.med{grid-template-columns:auto minmax(0,1fr)}.med .btns{grid-column:1/-1}.med .btns button{flex:1}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.empty-n{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--mut)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 4.5em;gap:10px;align-items:center}
+.bar .tr{height:26px;background:var(--soft);border-radius:8px;overflow:hidden}
+.bar .fl{height:100%;background:var(--pri);border-radius:8px}
+.bar .fl.low{background:var(--acc)}
+.big{font-size:44px;font-weight:800;color:var(--pri);line-height:1}
+.note{font-size:16px;color:var(--mut)}
+.banner{background:var(--warns);border:2px solid var(--warn);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.times-ed{display:grid;gap:8px}
+.times-ed div{display:flex;gap:8px}
+.times-ed button{flex:none;min-width:52px;padding:0}
+.days{display:flex;flex-wrap:wrap;gap:8px}
+.days label{margin:0;font-weight:500;display:flex;align-items:center;gap:6px;background:var(--soft);padding:8px 12px;border-radius:12px;min-height:44px}
+.days input{width:22px;min-height:22px;height:22px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:48px;height:48px;min-height:48px;border-radius:50%;padding:0;border:3px solid transparent}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+dialog{border:0;border-radius:22px;padding:0;background:var(--card);color:var(--ink);width:min(640px,94vw);max-height:92vh}
+dialog::backdrop{background:#0009}
+.dlg{padding:22px}
+.dlg h2{font-size:28px;margin-bottom:6px}
+.dlg .foot{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.dlg .foot button{flex:1}
+#alarm{position:fixed;inset:0;z-index:50;background:var(--acc);color:#fff;display:none;overflow:auto}
+#alarm.on{display:block}
+#alarm .in{max-width:720px;margin:0 auto;padding:30px 18px;text-align:center}
+#alarm .bell{width:110px;height:110px;margin:0 auto 10px;animation:ring 1s ease-in-out infinite}
+@keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+@media(prefers-reduced-motion:reduce){#alarm .bell{animation:none}}
+#alarm h2{font-size:clamp(32px,7vw,48px)}
+.al-item{background:#fff;color:#10223f;border-radius:20px;padding:18px;margin-top:16px;text-align:start}
+.al-item h3{font-size:30px}.al-item .d{font-size:21px;color:#4d5f7c}
+.al-item .foot{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.al-item .foot button{flex:1;min-height:64px;font-size:22px}
+.al-ok{background:#1f4fd1;color:#fff}.al-later{background:#e6eeff;color:#10223f}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:700;z-index:60;display:none}
+.mode{font-size:15px;opacity:.85}
+body{font-size:22px}
+.start{position:fixed;inset:0;z-index:70;background:var(--band);display:grid;place-items:center;padding:20px}
+.start.off{display:none}
+.start button{background:#fff;color:#1a3fae;border-radius:36px;width:min(560px,100%);min-height:min(70vh,520px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.start svg{width:120px;height:120px}
+.start span{font-size:clamp(44px,11vw,72px);font-weight:800;line-height:1.1}
+.start small{font-size:26px;font-weight:500;color:#4d5f7c}
+header.band .mode{display:none}
+.next{padding:24px}
+.next h2{font-size:clamp(34px,8vw,52px)}
+.next .when{font-size:24px}
+.next button{min-height:84px;font-size:clamp(26px,6vw,34px);border-radius:20px}
+.next.due{outline:6px solid var(--warn)}
+#elder .row-h h2{font-size:32px}
+.sum{font-size:24px;font-weight:700;color:var(--pri)}
+#elder .dose{padding:18px;border-width:3px}
+#elder .dose .t{font-size:30px}
+#elder .dose h3{font-size:30px}
+#elder .dose .d{font-size:22px}
+#elder .tag{font-size:21px;padding:4px 14px}
+#elder .dose .act button{min-height:68px;font-size:24px}
+.check{width:64px;height:64px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:38px;font-weight:800}
+.undo{background:none;color:var(--mut);font-size:17px;font-weight:500;min-height:44px;padding:0 8px;text-decoration:underline}
+.carebtn{display:block;margin:48px auto 0;background:none;color:var(--mut);font-size:17px;font-weight:500;border:2px solid var(--line)}
+nav.tabs .back{color:var(--ink);font-weight:800}
+#alarm h2{font-size:clamp(40px,9vw,60px)}
+.al-item h3{font-size:clamp(34px,8vw,46px)}
+.al-item .d{font-size:24px}
+.al-item .foot{flex-direction:column}
+.al-item .foot .al-ok{min-height:96px;font-size:clamp(30px,7vw,40px);border-radius:22px}
+.al-item .foot .al-later{min-height:60px;font-size:21px}
+.pic{flex:none;border-radius:18px;overflow:hidden;background:#fff;border:3px solid var(--line);display:block}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.dose .pic{width:96px;height:96px}
+.med .pic{width:72px;height:72px}
+.next .pic{width:130px;height:130px}
+.al-item .pic{width:min(260px,70vw);height:min(260px,70vw);margin:0 auto 14px;border-color:#fff}
+.al-top{display:flex;gap:14px;align-items:center}
+.al-top.hasPic{flex-direction:column;text-align:center}
+.ph-ed{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ph-prev{width:110px;height:110px;border-radius:16px;border:2px dashed var(--line);display:grid;place-items:center;overflow:hidden;color:var(--mut);font-size:15px;text-align:center}
+.ph-prev img{width:100%;height:100%;object-fit:cover}
+.ph-btns{display:flex;flex-direction:column;gap:8px;flex:1}
+.filebtn{display:flex;align-items:center;justify-content:center;margin:0;min-height:52px;border-radius:14px;cursor:pointer;padding:0 16px}
+@media(max-width:560px){.dose .pic{width:80px;height:80px}.next .pic{width:96px;height:96px}}
+#elder .dose .pill{width:80px;height:80px}
+.clock small{font-size:.45em;font-weight:700}
+.bar{grid-template-columns:8.5em minmax(0,1fr) 3.5em}
+.trow{display:flex;gap:8px;align-items:center}
+.trow select{width:auto;flex:1;padding:6px;appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;font-weight:700;background:var(--soft)}.trow .tp{flex:1.7}.trow span{font-weight:800}
+.hx-today{background:var(--band);color:#fff;border-radius:24px;padding:22px}
+.hx-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.hx-day{font-size:22px;opacity:.9}
+.hx-count{font-size:22px;font-weight:700}.hx-count b{font-size:64px;line-height:1;font-weight:800}
+.ring{--p:0;width:104px;height:104px;flex:none;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),#ffffff33 0);display:grid;place-items:center}
+.ring span{width:78px;height:78px;border-radius:50%;background:var(--band);display:grid;place-items:center;font-weight:800;font-size:22px}
+.hx-bar{height:12px;background:#ffffff33;border-radius:9px;margin:16px 0;overflow:hidden}.hx-bar div{height:100%;background:#fff;border-radius:9px}
+.hx-rows{display:grid;gap:10px}
+.hx-row{background:var(--card);color:var(--ink);border-radius:16px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.hx-row .pic,.hx-med .pic{width:64px;height:64px}
+.hx-name{font-size:24px;font-weight:800;line-height:1.2}.hx-sub{color:var(--mut);font-size:18px}
+@media(max-width:520px){.hx-row{grid-template-columns:auto minmax(0,1fr)}.hx-row .tag{grid-column:1/-1;justify-self:start}}
+.hx-h{font-size:26px;margin:28px 0 12px}
+.hx-med{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px}
+.hx-med .tr{height:14px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:6px}.hx-med .fl{height:100%;background:var(--pri)}.hx-med .fl.low{background:var(--acc)}
+.hx-q{font-size:26px;color:var(--pri)}
+.hx-ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.hx-ph h3{font-size:23px}
+.hx-score{font-weight:800;background:var(--soft);color:var(--pri);padding:4px 14px;border-radius:99px}.hx-score.low{background:var(--accs);color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:12px;padding:6px 12px;font-weight:700;font-size:19px}.chip small{font-weight:500;opacity:.8;font-size:15px}
+.chip.ok{background:var(--soft);color:var(--pri)}.chip.no{background:var(--accs);color:var(--acc)}
+.hx-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 12px}
+.hx-f{display:flex;gap:8px;flex-wrap:wrap}.hx-f select{width:auto;min-width:9em}
+.tbl-wrap{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.htable{width:100%;border-collapse:collapse;font-size:19px}
+.htable thead th{background:var(--soft);color:var(--mut);font-size:17px;text-align:start;padding:10px 12px}
+.htable td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.htable tr.dh th{background:var(--bg);text-align:start;padding:14px 12px 10px;border-top:2px solid var(--line)}
+.htable tr.dh th{font-size:21px}
+.htable tr.dh span:first-child{margin-inline-end:12px}
+.htable .hx-score{font-size:16px}
+.tm-med{display:flex;gap:10px;align-items:center}.tm-med .pic,.tm-med .pill{width:44px;height:44px;border-radius:12px;border-width:2px}
+.tm-med b{display:block;line-height:1.2}.tm-med small{color:var(--mut);font-size:16px}
+.st{display:inline-block;font-weight:700;border-radius:10px;padding:3px 10px;white-space:nowrap}
+.st.ok{background:var(--soft);color:var(--pri)}.st.missed{background:var(--accs);color:var(--acc)}.st.due{background:var(--warns);color:var(--warn)}
+@media(max-width:600px){.htable thead{display:none}.htable tr:not(.dh){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 12px;border-top:1px solid var(--line)}
+.htable tr:not(.dh) td{border:0;padding:0}.htable tr:not(.dh) td:nth-child(2){text-align:end;font-weight:700}
+.htable tr:not(.dh) td:nth-child(4){text-align:end;color:var(--mut);font-size:16px}.htable tr:not(.dh) td:nth-child(4)::before{content:"وقت الشرب: "}
+.htable tr.dh,.htable tr.dh th{display:block}.htable tr.dh th{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}}
+.toast{align-items:center;gap:14px}
+#toastB{min-height:44px;background:var(--bg);color:var(--ink);padding:0 16px}
+.delbtn{width:100%;margin-top:12px;color:var(--acc);border-color:var(--accs)}
+.acct-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;border-radius:22px;padding:22px;margin-bottom:18px;border:3px solid var(--line);background:var(--card)}
+.acct-card.on{border-color:var(--pri)}.acct-card.off{border-color:var(--warn);background:var(--warns)}
+.acct-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;color:#fff;background:var(--mut)}
+.acct-card.on .acct-ic{background:var(--pri)}.acct-card.off .acct-ic{background:var(--warn)}
+.acct-card h2{font-size:28px;margin-bottom:4px}.acct-card p{margin:0 0 8px}
+.acct-steps{margin:0 0 12px;padding-inline-start:1.3em}.acct-steps li{margin:4px 0}
+@media(max-width:520px){.acct-card{grid-template-columns:minmax(0,1fr)}}
+.row-b{display:flex;gap:8px;flex-wrap:wrap}
+.dchoice{display:grid;gap:10px;margin-top:16px}
+.dchoice label{margin:0;display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;font-weight:500}
+.dchoice label:has(input:checked){border-color:var(--acc);background:var(--accs)}
+.dchoice label:has(input:disabled){opacity:.5}
+.dchoice input{width:24px;height:24px;min-height:24px;margin-top:4px;flex:none;accent-color:var(--acc)}
+.dchoice b{display:block}.dchoice small{display:block;color:var(--mut);font-size:16px}
+.auth{position:fixed;inset:0;z-index:80;background:var(--band);overflow:auto;display:grid;place-items:center;padding:20px}
+.auth[hidden]{display:none}
+.auth-box{background:var(--card);color:var(--ink);border-radius:28px;padding:26px 22px;width:min(480px,100%)}
+.auth-logo{width:76px;height:76px;border-radius:22px;background:var(--pri);display:grid;place-items:center;margin:0 auto 8px}.auth-logo svg{width:56px;height:56px}
+.auth-box h1{text-align:center;font-size:34px;margin-bottom:16px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:6px;border-radius:16px}
+.auth-tabs button{background:none;color:var(--mut);min-height:50px;font-size:18px;padding:0 8px;white-space:nowrap}
+.auth-tabs button[aria-pressed=true]{background:var(--card);color:var(--pri);box-shadow:0 1px 4px #0002}
+.auth-box input:not([type=checkbox]){font-size:21px;min-height:58px}
+.show-pw{display:flex;align-items:center;gap:10px;font-weight:500;margin-top:12px}.show-pw input{width:24px;height:24px;min-height:24px}
+.auth-err{color:var(--acc);font-weight:700;min-height:1.5em;margin:10px 0 4px}
+#aGo{width:100%;min-height:62px;font-size:24px}
+.auth-box .note{text-align:center;margin-top:12px}
+.times-ed .tblock{display:grid;gap:8px;padding:10px;border:2px solid var(--line);border-radius:14px}
+.tdose{min-height:46px;font-size:17px}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <div class="hello" id="hello">أهلاً بك</div>
+    <div class="clock" id="clock">--:--</div>
+    <div class="date" id="date"></div>
+   </div>
+   <div class="mode" id="mode">جارٍ التحميل…</div>
+  </div>
+  <div class="next empty" id="next"><div>جارٍ تحميل الأدوية…</div></div>
+ </div>
+</header>
+
+<div id="auth" class="auth" hidden>
+ <div class="auth-box">
+  <div class="auth-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)" fill="#fff"/></svg></div>
+  <h1>منبه الدواء</h1>
+  <div class="auth-tabs"><button type="button" id="tabIn" aria-pressed="true">تسجيل الدخول</button><button type="button" id="tabUp" aria-pressed="false">حساب جديد</button></div>
+  <form id="authForm" novalidate>
+   <label for="aUser">اسم المستخدم</label><input id="aUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="مثال: fatima">
+   <label for="aPass">كلمة المرور</label><input id="aPass" type="password" autocomplete="current-password">
+   <div id="aPass2W" hidden><label for="aPass2">أعد كتابة كلمة المرور</label><input id="aPass2" type="password" autocomplete="new-password"></div>
+   <label class="show-pw"><input type="checkbox" id="aShow"> إظهار كلمة المرور</label>
+   <p class="auth-err" id="aErr" role="alert"></p>
+   <button class="b-pri" id="aGo" type="submit">دخول</button>
+   <p class="note" id="aNote"></p>
+  </form>
+ </div>
+</div>
+
+<div id="start" class="start">
+ <button id="startBtn">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg>
+  <span>اضغط هنا</span><small>لتشغيل منبه الدواء</small>
+ </button>
+</div>
+
+<main class="wrap" id="elder">
+ <div class="row-h"><h2>أدوية اليوم</h2><span class="sum" id="sum"></span></div>
+ <div class="list" id="todayList"></div>
+ <button class="carebtn" id="careBtn">⚙ للمرافق: إضافة وحذف الأدوية والسجل والإعدادات</button>
+</main>
+
+<div id="care" hidden>
+<nav class="tabs" aria-label="أقسام المرافق">
+ <div class="wrap">
+  <button class="back" id="backBtn">→ رجوع</button>
+  <button data-t="meds" aria-selected="true">الأدوية</button>
+  <button data-t="hist" aria-selected="false">السجل</button>
+  <button data-t="acct" aria-selected="false">الحساب والإعدادات</button>
+  <button class="back" id="navOut">خروج ↩</button>
+ </div>
+</nav>
+<main class="wrap">
+
+ <section class="sec on" id="s-meds">
+  <div class="row-h"><h2>الأدوية</h2><div class="row-b"><button class="b-pri" id="addMed">+ إضافة دواء</button><button class="b-acc" id="delOpen">🗑 حذف دواء</button></div></div>
+  <div class="list" id="medList"></div>
+ </section>
+
+ <section class="sec" id="s-hist">
+  <div class="hx-today">
+   <div class="hx-head"><div><div class="hx-day" id="hxDay"></div><div class="hx-count"><b id="hxN">0</b> <span id="hxOf"></span></div></div><div class="ring" id="hxRing"><span id="hxPct"></span></div></div>
+   <div class="hx-bar"><div id="hxFill"></div></div>
+   <div class="hx-rows" id="hxRows"></div>
+  </div>
+  <h2 class="hx-h">كل دواء في آخر ٧ أيام</h2>
+  <div class="list" id="hxMeds"></div>
+  <div class="hx-tools"><h2 class="hx-h" style="margin:0">سجل الجرعات</h2>
+   <div class="hx-f"><select id="fMed" aria-label="الدواء"><option value="">كل الأدوية</option></select>
+   <select id="fDays" aria-label="المدة"><option value="7">آخر ٧ أيام</option><option value="14">آخر ١٤ يوماً</option></select></div></div>
+  <div class="tbl-wrap"><table class="htable"><thead><tr><th>الدواء</th><th>الموعد</th><th>الحالة</th><th>وقت الشرب</th></tr></thead><tbody id="histList"></tbody></table></div>
+ </section>
+
+ <section class="sec" id="s-acct">
+  <div class="acct-card" id="acctCard">
+   <div class="acct-ic" id="acctIc">…</div>
+   <div><h2 id="acctT">جارٍ التحقق من الحساب…</h2><p id="acctP"></p>
+    <ol class="acct-steps" id="acctSteps"></ol>
+    <div class="row-b"><button class="b-soft" id="logoutBtn">↩ تسجيل الخروج</button></div></div>
+  </div>
+  <div class="card" style="margin-bottom:18px">
+   <h2 style="font-size:26px">📥 استيراد البيانات من الموقع القديم</h2>
+   <p class="note" style="font-size:17px">في الموقع القديم اضغط «📤 نسخ بياناتي لنقلها» ثم «نسخ»، وارجع هنا والصق النص في الخانة.</p>
+   <textarea id="impTxt" rows="4" dir="ltr" placeholder="الصق النص هنا" style="font-size:14px"></textarea>
+   <button class="b-pri" id="impBtn" style="width:100%;margin-top:12px">📥 استيراد البيانات</button>
+  </div>
+  <div>
+   <div class="card">
+    <h2 style="font-size:26px">إعدادات المنبه</h2>
+    <label for="sVol">قوة الصوت</label>
+    <input id="sVol" type="range" min="0.1" max="1" step="0.1" value="0.8" style="min-height:44px;padding:0">
+    <label class="days" style="margin-top:16px"><span><input type="checkbox" id="sVoice" checked> قراءة اسم الدواء بصوت مسموع</span></label>
+    <label for="sLate">تعتبر الجرعة «فاتت» بعد</label>
+    <select id="sLate"><option value="30">٣٠ دقيقة</option><option value="60" selected>ساعة</option><option value="120">ساعتين</option></select>
+    <button class="b-soft" style="width:100%;margin-top:18px" id="testAlarm" type="button">تجربة المنبه الآن</button>
+    <p class="note">المنبه يعمل ما دامت هذه الصفحة مفتوحة على الجهاز (هاتف أو حاسوب أو جهاز لوحي) والصوت مرتفع. يُفضّل جهاز لوحي ثابت في الغرفة موصول بالشاحن.</p>
+   </div>
+  </div>
+ </section>
+</main>
+</div>
+
+<div id="alarm" role="alertdialog" aria-modal="true" aria-labelledby="alTitle">
+ <div class="in">
+  <svg class="bell" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg>
+  <h2 id="alTitle">حان وقت الدواء</h2>
+  <div id="alList"></div>
+ </div>
+</div>
+
+<dialog id="medDlg">
+ <form class="dlg" id="medForm">
+  <h2 id="medDlgT">إضافة دواء</h2>
+  <label for="mName">اسم الدواء</label><input id="mName" required placeholder="مثال: ميتفورمين">
+  <label for="mDose">الجرعة</label><input id="mDose" placeholder="مثال: حبة واحدة ٥٠٠ ملغ">
+  <label>المواعيد</label>
+  <div class="times-ed" id="mTimes"></div>
+  <button type="button" class="b-ghost" id="addTime" style="margin-top:8px">+ موعد آخر</button>
+  <label>الأيام</label>
+  <div class="days" id="mDays"></div>
+  <label for="mNote">تعليمات</label>
+  <select id="mNote"><option value="">بدون</option><option>قبل الأكل</option><option>بعد الأكل</option><option>مع الأكل</option><option>على معدة فارغة</option><option>مع كوب ماء كامل</option></select>
+  <label>صورة علبة الدواء أو الحبة</label>
+  <div class="ph-ed"><div id="mPrev" class="ph-prev"></div>
+   <div class="ph-btns"><label class="b-soft filebtn" for="mPhoto">📷 تصوير أو اختيار صورة</label><input id="mPhoto" type="file" accept="image/*" capture="environment" hidden>
+   <button type="button" class="b-ghost" id="mPhotoDel" style="color:var(--acc)">إزالة الصورة</button></div></div>
+  <p class="note" id="mPhotoNote">الصورة تساعد على التعرّف على الدواء بسرعة.</p>
+  <label>لون العلبة (للتمييز)</label>
+  <div class="sw" id="mColor"></div>
+  <div class="foot"><button class="b-pri" type="submit">حفظ</button><button class="b-soft" type="button" id="medCancel">إلغاء</button></div>
+  <button type="button" class="b-ghost delbtn" id="medDel">🗑 حذف هذا الدواء</button>
+ </form>
+</dialog>
+
+<dialog id="delDlg">
+ <div class="dlg">
+  <h2>🗑 حذف دواء</h2>
+  <label for="dSel">اختر الدواء</label>
+  <select id="dSel"></select>
+  <div class="dchoice">
+   <label><input type="radio" name="dWhat" id="dOnly" value="only" checked><span><b>حذف الدواء فقط</b><small>يتوقف المنبه، ويبقى سجل المرات التي شربه فيها.</small></span></label>
+   <label><input type="radio" name="dWhat" id="dAll" value="all"><span><b>حذف الدواء مع سجله</b><small>يُمحى الدواء وكل مرات الشرب المسجلة له وصورته. لا يمكن التراجع.</small></span></label>
+  </div>
+  <div class="foot"><button class="b-acc" id="dYes">🗑 حذف</button><button class="b-soft" id="dNo">إلغاء</button></div>
+ </div>
+</dialog>
+
+<dialog id="askDlg">
+ <div class="dlg"><h2 id="askT"></h2><p id="askP"></p>
+  <div class="foot"><button class="b-acc" id="askYes">نعم</button><button class="b-soft" id="askNo">لا</button></div></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" hidden></button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#1f4fd1','#e2462a','#d68a00','#8a3fd1','#0f8a8a','#c2337a'];
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const mins=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+const per=h=>h<12?'صباحاً':'مساءً';
+const fmt12=t=>{let[h,m]=t.split(':').map(Number);const p=per(h);h=h%12||12;return h+':'+pad(m)+' '+p};
+const dayLab=d=>DAYS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
+const photoUrl=m=>typeof m.photo==='string'&&/^[\w.~-]+$/.test(m.photo)?'/_blob/'+m.photo:typeof m.photoData==='string'&&m.photoData.startsWith('data:image/jpeg;base64,')?m.photoData:'';
+const medPic=m=>{const u=photoUrl(m);return u?`<span class="pic"><img src="${esc(u)}" alt="${esc(m.name)}"></span>`:pillSvg(m.color||COLORS[0])};
+const pillSvg=c=>`<span class="pill" style="background:${c}22"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)" fill="${c}"/><path d="M12 6.3 17.7 12" stroke="#fff" stroke-width="1.6" transform="rotate(0)"/></svg></span>`;
+
+/* ---------- state ---------- */
+const S={meds:{},profile:null,logs:{},ready:false};
+let db=null,auth=null,mode='db',USER='',UID=null,unsubs=[],gen=0;
+const snoozed={},alarmed={};
+
+/* ---------- إعدادات Firebase (ضع هنا إعدادات مشروعك) ---------- */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyC20x5m9b-jlYQotNOJYvngmJvy_Ut8flw",
+  authDomain: "iiki-959a4.firebaseapp.com",
+  projectId: "iiki-959a4",
+  storageBucket: "iiki-959a4.firebasestorage.app",
+  messagingSenderId: "578741754465",
+  appId: "1:578741754465:web:ea1475c19a2f14e2c42820"
+};
+
+/* ---------- storage ---------- */
+const LS={get(k){try{return JSON.parse(localStorage.getItem('dawa:'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('dawa:'+k,JSON.stringify(v))}catch(e){}}};
+const normU=u=>String(u||'').trim().toLowerCase().replace(/\s+/g,'');
+const toEmail=u=>{const n=normU(u);return (/^[a-z0-9._-]+$/.test(n)?n:'x'+[...new TextEncoder().encode(n)].map(b=>b.toString(16).padStart(2,'0')).join(''))+'@dawa-users.app'};
+const fromEmail=e=>{const l=String(e||'').split('@')[0];if(!/^x([0-9a-f]{2})+$/.test(l))return l;try{return new TextDecoder().decode(Uint8Array.from(l.slice(1).match(/../g).map(h=>parseInt(h,16))))}catch(x){return l}};
+let fbOk=false;
+try{if(FIREBASE_CONFIG&&window.firebase){firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();
+ db.enablePersistence({synchronizeTabs:true}).catch(()=>{});fbOk=true}}catch(e){console.error(e)}
+const items=()=>db.collection('users').doc(UID).collection('items');
+const queues={};
+function write(path,fn){queues[path]=(queues[path]||Promise.resolve()).then(fn).catch(e=>{S.wfail=true;toast(e?.code==='resource-exhausted'?'المساحة ممتلئة، لم يُحفظ':'تعذّر الحفظ، تأكد من الإنترنت')});return queues[path]}
+const clean=o=>JSON.parse(JSON.stringify(o));
+function put(id,obj,meta){if(!UID)return;const uid=UID;return write(uid+id,()=>{const r=db.collection('users').doc(uid).collection('items').doc(id);return obj?r.set(clean({...meta,v:obj})):r.delete()})}
+function saveMed(m){S.meds[m.id]=m;render();return put('med_'+m.id,m,{k:'m'})}
+function delMed(id){const m=S.meds[id];if(!m)return;saveMed({...m,deleted:Date.now()});toast('تم حذف «'+m.name+'»',{label:'تراجع',fn:()=>{const x={...S.meds[id]};delete x.deleted;saveMed(x);toast('أُعيد الدواء ✓')}})}
+const active=()=>Object.values(S.meds).filter(m=>!m.deleted);
+function saveProfile(p){S.profile=p;render();return put('profile',p,{k:'p'})}
+function saveLog(date){const body={date,taken:{...(S.logs[date]?.taken||{})}};S.logs[date]=body;render();return put('log_'+date,body,{k:'l',date})}
+
+function startData(){
+ const my=++gen;S.meds={};S.profile=null;S.logs={};S.ready=false;S.synced=false;render();
+ const timer=setTimeout(()=>{if(my===gen&&!S.synced)toast('تعذّر الوصول للبيانات، تأكد من الإنترنت')},10000);
+ unsubs.push(items().where('k','in',['p','m']).onSnapshot({includeMetadataChanges:true},snap=>{
+  if(my!==gen)return;const meds={};let prof=null;
+  snap.docs.forEach(x=>{const v=x.data()?.v;if(!v)return;if(x.id==='profile')prof=v;else if(v.id)meds[v.id]=v});
+  S.meds=meds;S.profile=prof;
+  if(!snap.metadata.fromCache){clearTimeout(timer);S.ready=true;S.synced=true}else if(!S.ready)S.ready=snap.size>0;
+  render();
+ },e=>{clearTimeout(timer);if(my!==gen)return;S.ready=true;render();toast('تعذّر الاتصال بالبيانات')}));
+ const since=new Date();since.setDate(since.getDate()-14);
+ unsubs.push(items().where('date','>=',dkey(since)).onSnapshot(snap=>{
+  if(my!==gen)return;snap.docs.forEach(x=>{const v=x.data()?.v;if(v?.date)S.logs[v.date]={date:v.date,taken:{...(v.taken||{})}}});render();
+ },()=>{}));
+}
+
+/* ---------- login / logout ---------- */
+let upMode=false,justUp=false;
+function setUp(v){upMode=v;$('tabIn').setAttribute('aria-pressed',!v);$('tabUp').setAttribute('aria-pressed',v);$('aPass2W').hidden=!v;
+ $('aGo').textContent=v?'إنشاء الحساب':'دخول';$('aPass').autocomplete=v?'new-password':'current-password';$('aErr').textContent='';authNote()}
+function authNote(){$('aNote').textContent='يمكنك الدخول بنفس اسم المستخدم وكلمة المرور من أي جهاز.'+(upMode?' احفظ كلمة المرور جيداً.':'')}
+function showAuth(){$('auth').hidden=false;$('start').classList.add('off');setUp(false)}
+$('tabIn').onclick=()=>setUp(false);$('tabUp').onclick=()=>setUp(true);
+$('aShow').addEventListener('change',e=>{$('aPass').type=$('aPass2').type=e.target.checked?'text':'password'});
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();unlock();keepAwake();
+ const u=$('aUser').value,pw=$('aPass').value,go=$('aGo');
+ const err=t=>{$('aErr').textContent=t;go.disabled=false;go.textContent=upMode?'إنشاء الحساب':'دخول'};
+ if(!fbOk)return err('الموقع غير مربوط بقاعدة البيانات بعد.');
+ const n=normU(u);if(n.length<3)return err('اسم المستخدم 3 أحرف على الأقل، بدون مسافات');
+ if(n.length>20)return err('اسم المستخدم 20 حرفاً على الأكثر');
+ if(pw.length<6)return err('كلمة المرور 6 أحرف أو أرقام على الأقل');
+ if(upMode&&pw!==$('aPass2').value)return err('كلمتا المرور غير متطابقتين');
+ go.disabled=true;go.textContent='لحظة…';
+ try{
+  if(upMode){justUp=true;await auth.createUserWithEmailAndPassword(toEmail(n),pw)}
+  else await auth.signInWithEmailAndPassword(toEmail(n),pw);
+  go.disabled=false;$('start').classList.add('off');
+ }catch(x){justUp=false;const c=x?.code||'';
+  err(c==='auth/email-already-in-use'?'اسم المستخدم هذا مستخدم من قبل، اختر اسماً آخر'
+   :/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'اسم المستخدم أو كلمة المرور غير صحيحة'
+   :c==='auth/too-many-requests'?'محاولات كثيرة، انتظر قليلاً ثم حاول'
+   :c==='auth/network-request-failed'?'لا يوجد اتصال بالإنترنت'
+   :c==='auth/weak-password'?'كلمة المرور ضعيفة، 6 أحرف على الأقل':'حدث خطأ، حاول مرة أخرى')}
+});
+let firstAuth=true;
+if(fbOk)auth.onAuthStateChanged(user=>{
+ unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];
+ if(!user){gen++;UID=null;USER='';S.meds={};S.profile=null;S.logs={};S.ready=false;stopAlarm();care(false);showAuth();firstAuth=false;return}
+ UID=user.uid;USER=fromEmail(user.email);profFilled=false;$('auth').hidden=true;$('aPass').value='';$('aPass2').value='';
+ if(firstAuth)$('start').classList.remove('off');firstAuth=false;
+ startData();
+ if(justUp){justUp=false;toast('تم إنشاء الحساب ✓');tab('meds');openMed()}
+});
+else{$('auth').hidden=false;$('start').classList.add('off');setUp(false);$('aErr').textContent='الموقع غير مربوط بقاعدة البيانات بعد (إعدادات Firebase ناقصة).'}
+function logout(){ask('تسجيل الخروج؟','ستحتاج اسم المستخدم وكلمة المرور للدخول مرة أخرى، ولن يرنّ المنبه وأنت خارج الحساب.',()=>{$('aUser').value='';auth.signOut()})}
+
+/* ---------- إبقاء الشاشة مضاءة ---------- */
+let wl=null;
+async function keepAwake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&UID)keepAwake()});
+
+/* ---------- schedule ---------- */
+function dosesFor(date,hist){
+ const wd=date.getDay(),out=[];
+ Object.values(S.meds).forEach(m=>{if(m.deleted&&!hist)return;if(m.days?.length&&!m.days.includes(wd))return;(m.times||[]).forEach(t=>{const at=new Date(date);at.setHours(...t.split(':').map(Number),0,0);if(m.created&&at.getTime()+lateMin()*60000<m.created)return;if(m.deleted&&(dkey(date)===dkey(new Date(m.deleted))?at>=m.deleted:dkey(date)>dkey(new Date(m.deleted))))return;out.push({key:m.id+'@'+t,m,t,dose:(m.doses&&m.doses[t])||m.dose||''})})});
+ return out.sort((a,b)=>mins(a.t)-mins(b.t));
+}
+const lateMin=()=>+(S.profile?.late||60);
+function status(d,date,now){
+ const lg=S.logs[dkey(date)]?.taken||{};
+ if(lg[d.key])return{s:'taken',at:lg[d.key]};
+ if(dkey(date)<dkey(now))return{s:'missed'};
+ const diff=now.getHours()*60+now.getMinutes()-mins(d.t);
+ if(diff<0)return{s:'up',in:-diff};
+ if(diff<=lateMin())return{s:'due'};
+ return{s:'missed'};
+}
+
+/* ---------- render ---------- */
+function render(){
+ const now=new Date(),p=S.profile;
+ const h=now.getHours();
+ $('hello').textContent=(h<12?'صباح الخير':'مساء الخير')+'';
+ if(!S.ready)return;
+ renderToday(now);renderMeds();renderHist(now);fillProfile();updateAlarm();
+}
+let askedProfile=false;
+
+function renderToday(now){
+ const ds=dosesFor(now);
+ if(!active().length){
+  $('todayList').innerHTML='<div class="empty-n">لا توجد أدوية بعد.<br><button class="b-pri" style="margin-top:14px" data-go="add">+ المرافق يضيف الأدوية من هنا</button></div>';
+  $('next').className='next empty';$('next').innerHTML='<div><h2>لم تُضف أدوية بعد</h2><div class="when">أضف الأدوية ومواعيدها ليعمل المنبه</div></div>';
+  $('sum').textContent='';return;
+ }
+ let taken=0;
+ $('todayList').innerHTML=ds.map(d=>{
+  const st=status(d,now,now);if(st.s==='taken')taken++;
+  const tag={taken:'شربته الساعة '+fmt12(st.at||'00:00'),due:'حان وقته الآن',missed:'تأخر موعده',up:'لم يحن وقته'}[st.s];
+  const btn=st.s==='taken'?`<div style="text-align:center"><div class="check" aria-label="تم">✓</div><button class="undo" data-undo="${esc(d.key)}">تراجع</button></div>`:st.s==='up'?'':`<button class="b-pri" data-take="${esc(d.key)}">✓ شربته</button>`;
+  return `<div class="dose ${st.s}">${medPic(d.m)}<div><div class="t" style="text-align:start;min-width:0">${esc(fmt12(d.t))}</div><h3>${esc(d.m.name)}</h3><div class="d">${esc([d.dose,d.m.note].filter(Boolean).join(' · '))}</div><span class="tag ${st.s}">${esc(tag)}</span></div><div class="act">${btn}</div></div>`
+ }).join('')||'<div class="empty-n">لا أدوية مقررة اليوم.</div>';
+ $('sum').textContent=ds.length?`شربت ${taken} من ${ds.length}`:'';
+ const nx=ds.map(d=>({d,st:status(d,now,now)})).find(x=>x.st.s==='due'||x.st.s==='up');
+ const n=$('next');
+ if(!nx){n.className='next empty';n.innerHTML=`<div><h2>${taken===ds.length&&ds.length?'أحسنت! أُخذت كل أدوية اليوم':'لا توجد جرعات أخرى اليوم'}</h2><div class="when">${esc(nextDayText())}</div></div>`;return}
+ n.className='next'+(nx.st.s==='due'?' due':'');
+ n.innerHTML=`${medPic(nx.d.m)}<div><div class="when">${nx.st.s==='due'?'حان وقت هذا الدواء الآن':'الدواء القادم الساعة '+esc(fmt12(nx.d.t))}</div><h2>${esc(nx.d.m.name)}</h2><div class="when">${esc([nx.d.dose,nx.d.m.note].filter(Boolean).join(' · '))}</div></div>${nx.st.s==='due'?`<button class="b-pri" data-take="${esc(nx.d.key)}">✓ شربت الدواء</button>`:''}`;
+}
+function nextDayText(){const t=new Date();t.setDate(t.getDate()+1);const ds=dosesFor(t);return ds.length?'أول دواء غداً الساعة '+fmt12(ds[0].t)+' ('+ds[0].m.name+')':''}
+function dur(m){if(m<60)return m+' دقيقة';const h=Math.floor(m/60),r=m%60;return h+' ساعة'+(r?' و'+r+' دقيقة':'')}
+
+function renderMeds(){
+ const ms=active().sort((a,b)=>(a.created||0)-(b.created||0));
+ $('medList').innerHTML=ms.map(m=>`<div class="med">${medPic(m)}<div><h3 style="font-size:24px">${esc(m.name)}</h3><div class="note" style="font-size:18px">${esc([m.dose,m.note,m.days?.length&&m.days.length<7?m.days.map(i=>DAYS[i]).join('، '):'كل أيام الأسبوع'].filter(Boolean).join(' · '))}</div><div class="times">${(m.times||[]).map(t=>`<span>${esc(fmt12(t))}${m.doses?.[t]?' · '+esc(m.doses[t]):''}</span>`).join('')}</div></div><div class="btns"><button class="b-soft" data-edit="${esc(m.id)}">تعديل</button><button class="b-acc" data-del="${esc(m.id)}">🗑 حذف</button></div></div>`).join('')
+  ||'<div class="empty-n">القائمة فارغة. اضغط «إضافة دواء».</div>';
+}
+
+function renderHist(now){
+ const dsT=dosesFor(now,true),stT=dsT.map(x=>({x,st:status(x,now,now)}));
+ const tk=stT.filter(o=>o.st.s==='taken').length,pc=dsT.length?Math.round(tk/dsT.length*100):0;
+ $('hxDay').textContent='اليوم: '+DAYS[now.getDay()]+' '+now.getDate()+'/'+(now.getMonth()+1);
+ $('hxN').textContent=tk;$('hxOf').textContent=dsT.length?'من '+dsT.length+' جرعات شربتها اليوم':'لا أدوية مقررة اليوم';
+ $('hxPct').textContent=pc+'٪';$('hxRing').style.setProperty('--p',pc);$('hxFill').style.width=pc+'%';
+ const lbl={taken:o=>'✓ شربته '+fmt12(o.st.at||'00:00'),due:()=>'حان وقته',missed:()=>'✗ لم يُشرب',up:()=>'لم يحن وقته'};
+ $('hxRows').innerHTML=stT.map(o=>`<div class="hx-row ${o.st.s}">${medPic(o.x.m)}<div><div class="hx-name">${esc(o.x.m.name)}</div><div class="hx-sub">${esc([o.x.dose,'موعده '+fmt12(o.x.t)].filter(Boolean).join(' · '))}</div></div><span class="tag ${o.st.s}">${esc(lbl[o.st.s](o))}</span></div>`).join('')||'<div class="empty-n">لا أدوية اليوم.</div>';
+ const per={},det=[],fm=$('fMed').value,nd=+$('fDays').value;
+ for(let i=0;i<nd;i++){
+  const d=new Date(now);d.setDate(d.getDate()-i);
+  const sts=dosesFor(d,true).filter(x=>i>0||status(x,d,now).s!=='up').map(x=>({x,st:status(x,d,now)}));
+  if(i<7)sts.forEach(o=>{const p=per[o.x.m.id]=per[o.x.m.id]||{m:o.x.m,t:0,n:0};p.n++;if(o.st.s==='taken')p.t++});
+  const rows=sts.filter(o=>!fm||o.x.m.id===fm);if(!rows.length)continue;
+  const t=rows.filter(o=>o.st.s==='taken').length;
+  det.push(`<tr class="dh"><th colspan="4"><span>${esc(DAYS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear())}${i===0?' (اليوم)':''}</span><span class="hx-score${t<rows.length?' low':''}">شربت ${t} من ${rows.length}</span></th></tr>`+
+   rows.map(o=>{const ok=o.st.s==='taken';return `<tr class="${ok?'ok':'no'}"><td><div class="tm-med">${medPic(o.x.m)}<div><b>${esc(o.x.m.name)}</b>${o.x.dose?`<small>${esc(o.x.dose)}</small>`:''}</div></div></td><td>${esc(fmt12(o.x.t))}</td><td><span class="st ${ok?'ok':o.st.s}">${ok?'✓ شربه':o.st.s==='due'?'حان وقته':'✗ لم يُشرب'}</span></td><td>${ok?esc(fmt12(o.st.at||'00:00')):'—'}</td></tr>`}).join(''));
+ }
+ const sel=$('fMed'),cur=sel.value;sel.innerHTML='<option value="">كل الأدوية</option>'+Object.values(S.meds).map(m=>`<option value="${esc(m.id)}">${esc(m.name)}${m.deleted?' (محذوف)':''}</option>`).join('');sel.value=S.meds[cur]?cur:'';
+ $('hxMeds').innerHTML=Object.values(per).map(p=>{const q=Math.round(p.t/p.n*100);return `<div class="card hx-med">${medPic(p.m)}<div><div class="hx-name">${esc(p.m.name)}</div><div class="hx-sub">شربته ${p.t} من ${p.n} مرات</div><div class="tr"><div class="fl${q<80?' low':''}" style="width:${Math.max(q,3)}%"></div></div></div><b class="hx-q">${q}٪</b></div>`}).join('')||'<div class="empty-n">لا بيانات بعد.</div>';
+ $('histList').innerHTML=det.join('')||'<tr><td colspan="4" class="empty-n">لا توجد جرعات مسجلة بعد.</td></tr>';
+}
+
+function renderAcct(){
+ $('acctCard').className='acct-card on';$('acctIc').textContent='✓';
+ $('acctT').textContent='مسجّل الدخول باسم: '+USER;
+ $('acctP').textContent='البيانات محفوظة في حسابك على الإنترنت، ولا يراها غيرك.';
+ $('acctSteps').innerHTML=['افتح رابط الموقع على الجهاز الآخر.','اختر «تسجيل الدخول» واكتب اسم المستخدم وكلمة المرور.','ستجد الأدوية والسجل كما هي، وأي تغيير يظهر على كل الأجهزة.'].map(x=>`<li>${x}</li>`).join('');
+}
+$('logoutBtn').onclick=logout;
+async function importData(txt){
+ let o;try{o=JSON.parse(String(txt).trim())}catch(e){toast('النص غير كامل، انسخه من جديد');return}
+ if(!o||o.dawa!==1||typeof o.meds!=='object'){toast('هذا ليس نص بيانات منبه الدواء');return}
+ const okT=t=>typeof t==='string'&&/^\d\d:\d\d$/.test(t),str=(v,n)=>String(v??'').slice(0,n);S.wfail=false;let n=0;
+ for(const m of Object.values(o.meds||{})){
+  if(!m||typeof m.id!=='string'||!/^[\w-]{1,40}$/.test(m.id)||typeof m.name!=='string')continue;
+  const c={id:m.id,name:str(m.name,80),dose:str(m.dose,80),note:str(m.note,80),times:(Array.isArray(m.times)?m.times:[]).filter(okT),
+   days:(Array.isArray(m.days)?m.days:[]).filter(d=>Number.isInteger(d)&&d>=0&&d<7),color:/^#[0-9a-f]{6}$/i.test(m.color)?m.color:COLORS[0],created:+m.created||Date.now()};
+  if(m.deleted)c.deleted=+m.deleted||Date.now();
+  if(m.doses&&typeof m.doses==='object'){const d={};for(const t in m.doses)if(okT(t))d[t]=str(m.doses[t],60);if(Object.keys(d).length)c.doses=d}
+  if(typeof m.photoData==='string'&&m.photoData.startsWith('data:image/jpeg;base64,')&&m.photoData.length<400000)c.photoData=m.photoData;
+  await saveMed(c);if(!c.deleted)n++;
+ }
+ for(const [d,v] of Object.entries(o.logs||{})){
+  if(!/^\d{4}-\d\d-\d\d$/.test(d)||!v||typeof v.taken!=='object')continue;
+  const t={};for(const k in v.taken)if(/^[\w-]{1,40}@\d\d:\d\d$/.test(k)&&okT(v.taken[k]))t[k]=v.taken[k];
+  S.logs[d]={date:d,taken:{...t,...(S.logs[d]?.taken||{})}};await saveLog(d);
+ }
+ const st=o.settings||{},p={...(S.profile||{})};if(+st.vol)p.vol=Math.min(1,Math.max(.1,+st.vol));if(typeof st.voice==='boolean')p.voice=st.voice;if([30,60,120].includes(+st.late))p.late=+st.late;
+ await saveProfile(p);profFilled=false;render();
+ toast(S.wfail?'نُقل جزء فقط، تأكد من الإنترنت وحاول مرة أخرى':'تم نقل '+n+' دواء مع السجل ✓');
+ if(!S.wfail)$('impTxt').value='';
+}
+$('impBtn').onclick=async()=>{const b=$('impBtn'),t=$('impTxt').value;if(!t.trim()){toast('الصق النص أولاً');return}b.disabled=true;b.textContent='جارٍ النقل…';try{await importData(t)}catch(e){toast('تعذّر النقل، حاول مرة أخرى')}b.disabled=false;b.textContent='📥 استيراد البيانات'};$('navOut').onclick=logout;
+let profFilled=false;
+function fillProfile(){renderAcct();
+ if(profFilled||!S.ready)return;profFilled=true;const p=S.profile||{};
+ $('sVol').value=p.vol??0.8;$('sVoice').checked=p.voice!==false;$('sLate').value=String(p.late||60);
+}
+
+/* ---------- actions ---------- */
+function take(key,on=true){
+ const k=dkey(new Date());S.logs[k]=S.logs[k]||{date:k,taken:{}};
+ if(on)S.logs[k].taken[key]=hm(new Date());else delete S.logs[k].taken[key];
+ saveLog(k);if(on){toast('تم التسجيل ✓ بارك الله في صحتك');beep(880,.15)}
+ updateAlarm();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;unlock();
+ if(b.dataset.take)take(b.dataset.take);
+ else if(b.dataset.undo)take(b.dataset.undo,false);
+ else if(b.dataset.edit)openMed(S.meds[b.dataset.edit]);
+ else if(b.dataset.del)openDel(b.dataset.del);
+ else if(b.dataset.go==='add'){tab('meds');openMed()}
+ else if(b.dataset.snooze){snoozed[b.dataset.snooze]=Date.now()+10*60000;toast('سأذكّرك بعد ١٠ دقائق');updateAlarm()}
+ else if(b.dataset.t)tab(b.dataset.t);
+});
+function tab(t){care(true);document.querySelectorAll('nav.tabs button[data-t]').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='s-'+t))}
+function care(on){$('care').hidden=!on;$('elder').hidden=on;document.querySelector('header.band').hidden=on;scrollTo(0,0)}
+['fMed','fDays'].forEach(i=>$(i).addEventListener('change',()=>renderHist(new Date())));
+$('careBtn').onclick=()=>tab('meds');
+$('backBtn').onclick=()=>care(false);
+
+['sVol','sVoice','sLate'].forEach(i=>$(i).addEventListener('change',()=>{saveProfile({...(S.profile||{}),vol:+$('sVol').value,voice:$('sVoice').checked,late:+$('sLate').value})}));
+$('testAlarm').onclick=()=>{unlock();showAlarm([{key:'test',t:hm(new Date()),dose:'هذه تجربة للصوت',m:{name:'دواء تجريبي',color:COLORS[1]}}],true)};
+
+/* med form */
+let editId=null,color=COLORS[0],photo=null;/* photo: {keep:true}|{blob,url}|null */
+
+function showPrev(u){$('mPrev').innerHTML=u?`<img src="${esc(u)}" alt="">`:'لا توجد صورة';$('mPhotoDel').hidden=!u}
+function shrink(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const max=800,k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res({blob:b,canvas:c}):rej(),'image/jpeg',.82)};img.onerror=rej;img.src=u})}
+$('mPhoto').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const r=await shrink(f);photo={blob:r.blob,canvas:r.canvas,url:URL.createObjectURL(r.blob)};showPrev(photo.url)}catch(err){toast('تعذّر فتح الصورة')}});
+$('mPhotoDel').onclick=()=>{photo=null;showPrev('')};
+async function storePhoto(){
+ if(!photo)return{};
+ if(photo.keep)return{photoData:photo.keep.photoData};
+ const c=photo.canvas,k=Math.min(1,360/Math.max(c.width,c.height)),t=document.createElement('canvas');t.width=Math.round(c.width*k);t.height=Math.round(c.height*k);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
+ return{photoData:t.toDataURL('image/jpeg',.72)};
+}
+$('mDays').innerHTML=DAYS.map((d,i)=>`<label><input type="checkbox" id="md${i}" value="${i}" checked> ${d}</label>`).join('');
+$('mColor').innerHTML=COLORS.map(c=>`<button type="button" style="background:${c}" data-c="${c}" aria-label="لون" aria-pressed="false"></button>`).join('');
+$('mColor').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){color=b.dataset.c;paintSw()}});
+function paintSw(){$('mColor').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===color))}
+function timeRow(v,dz){v=/^\d\d:\d\d$/.test(v||'')?v:'08:00';let[h,m]=v.split(':').map(Number);
+ const mins=[...new Set([...Array(12)].map((_,i)=>i*5).concat(m))].sort((a,b)=>a-b);
+ const d=document.createElement('div');d.className='tblock';
+ d.innerHTML=`<div class="trow"><select class="th" aria-label="الساعة">${[12,1,2,3,4,5,6,7,8,9,10,11].map(x=>`<option value="${x%12}"${x%12===h%12?' selected':''}>${x}</option>`).join('')}</select><span>:</span><select class="tm" aria-label="الدقائق">${mins.map(x=>`<option value="${x}"${x===m?' selected':''}>${pad(x)}</option>`).join('')}</select><select class="tp" aria-label="صباحاً أو مساءً"><option value="0"${h<12?' selected':''}>صباحاً</option><option value="12"${h>=12?' selected':''}>مساءً</option></select><button type="button" class="b-soft" aria-label="حذف الموعد">✕</button></div><input class="tdose" placeholder="جرعة هذا الموعد (اختياري)" aria-label="الجرعة في هذا الموعد" value="${esc(dz||'')}">`;
+ d.querySelector('button').onclick=()=>{if($('mTimes').children.length>1)d.remove()};$('mTimes').append(d)}
+const rowTime=r=>pad(+r.querySelector('.th').value + +r.querySelector('.tp').value)+':'+pad(+r.querySelector('.tm').value);
+$('addTime').onclick=()=>timeRow('');
+function openMed(m){
+ editId=m?.id||null;$('medDel').hidden=!m;$('medDlgT').textContent=m?'تعديل الدواء':'إضافة دواء';
+ $('mName').value=m?.name||'';$('mDose').value=m?.dose||'';$('mNote').value=m?.note||'';
+ $('mTimes').innerHTML='';(m?.times?.length?m.times:['08:00']).forEach(t=>timeRow(t,m?.doses?.[t]));
+ DAYS.forEach((_,i)=>$('md'+i).checked=!m?.days?.length||m.days.includes(i));
+ color=m?.color||COLORS[active().length%COLORS.length];paintSw();
+ photo=m&&photoUrl(m)?{keep:{photoData:m.photoData}}:null;showPrev(m?photoUrl(m):'');
+ $('medDlg').showModal();
+}
+$('addMed').onclick=()=>openMed();
+$('medCancel').onclick=()=>$('medDlg').close();
+$('medDel').onclick=()=>{const id=editId;$('medDlg').close();openDel(id)};
+function openDel(id){
+ const ms=Object.values(S.meds).sort((a,b)=>!!a.deleted-!!b.deleted||(a.created||0)-(b.created||0));
+ if(!ms.length){toast('لا توجد أدوية للحذف');return}
+ $('dSel').innerHTML=ms.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}${m.deleted?' (محذوف، بقي سجله)':''}</option>`).join('');
+ $('dSel').value=S.meds[id]?id:ms[0].id;syncDel();$('delDlg').showModal();
+}
+function syncDel(){const m=S.meds[$('dSel').value];$('dOnly').disabled=!!m?.deleted;if(m?.deleted)$('dAll').checked=true}
+$('dSel').addEventListener('change',syncDel);
+$('delOpen').onclick=()=>openDel();
+$('dNo').onclick=()=>$('delDlg').close();
+$('dYes').onclick=()=>{const m=S.meds[$('dSel').value];if(!m)return;const all=$('dAll').checked;$('delDlg').close();
+ if(!all){delMed(m.id);return}
+ ask('حذف «'+m.name+'» مع سجله؟','سيُمحى الدواء وكل مرات الشرب المسجلة له نهائياً، ولا يمكن التراجع.',()=>hardDel(m.id));
+};
+async function hardDel(id){
+ const m=S.meds[id];if(!m)return;const pre=id+'@';S.wfail=false;
+ const strip=t=>{const o={};let ch=false;for(const k in t||{}){if(k.startsWith(pre))ch=true;else o[k]=t[k]}return ch?o:null};
+ try{
+  const snap=await items().where('k','==','l').get();
+  snap.docs.forEach(x=>{const v=x.data()?.v;if(v?.date&&!S.logs[v.date])S.logs[v.date]={date:v.date,taken:{...(v.taken||{})}}});
+  const dates=Object.keys(S.logs).filter(d=>strip(S.logs[d].taken));
+  for(const d of dates){S.logs[d].taken=strip(S.logs[d].taken);await saveLog(d)}
+  delete S.meds[id];await put('med_'+id,null);
+  render();toast(S.wfail?'حُذف جزء فقط، حاول مرة أخرى':'تم حذف «'+m.name+'» وسجله ✓');
+ }catch(e){toast('تعذّر الحذف، تأكد من الإنترنت')}
+}
+$('medForm').addEventListener('submit',async e=>{e.preventDefault();
+ const tr=[...$('mTimes').children].map(r=>({t:rowTime(r),dz:r.querySelector('.tdose').value.trim()}));const times=[...new Set(tr.map(x=>x.t))].sort();const doses={};tr.forEach(x=>{if(x.dz)doses[x.t]=x.dz});
+ const days=DAYS.map((_,i)=>$('md'+i).checked?i:-1).filter(i=>i>=0);
+ if(!times.length||!days.length){toast('اختر موعداً ويوماً واحداً على الأقل');return}
+ const id=editId||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ const sb=$('medForm').querySelector('[type=submit]');let ph={};
+ if(photo&&!photo.keep){sb.disabled=true;sb.textContent='جارٍ الحفظ…'}
+ try{ph=await storePhoto()}catch(err){toast('تعذّر حفظ الصورة، حُفظ الدواء بدونها')}
+ sb.disabled=false;sb.textContent='حفظ';
+ const m={id,name:$('mName').value.trim(),dose:$('mDose').value.trim(),note:$('mNote').value,times,days:days.length===7?[]:days,color,...(Object.keys(doses).length?{doses}:{}),created:S.meds[id]?.created||Date.now()};
+ if(ph.photo)m.photo=ph.photo;if(ph.photoData)m.photoData=ph.photoData;
+ saveMed(m);
+ $('medDlg').close();toast('تم حفظ الدواء ✓');
+});
+
+let askCb=null;
+function ask(t,p,cb){$('askT').textContent=t;$('askP').textContent=p;askCb=cb;$('askDlg').showModal()}
+$('askYes').onclick=()=>{$('askDlg').close();askCb?.()};$('askNo').onclick=()=>$('askDlg').close();
+
+let tt,tAct=null;function toast(m,act){const t=$('toast');$('toastT').textContent=m;tAct=act||null;$('toastB').hidden=!act;if(act)$('toastB').textContent=act.label;t.style.display='flex';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',act?7000:3000)}
+$('toastB').onclick=()=>{const a=tAct;$('toast').style.display='none';a?.fn()};
+
+/* ---------- sound ---------- */
+let ac=null,unlocked=false,tts=null;
+function unlock(){
+ if(unlocked)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();unlocked=true}catch(e){}
+}
+$('startBtn').onclick=()=>{unlock();keepAwake();beep(660,.2);$('start').classList.add('off');toast('المنبه يعمل ✓ اترك الصفحة مفتوحة')};
+function beep(f,len,at=0){if(!ac)return;const v=+(S.profile?.vol??0.8);const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.6,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.05)}
+function chime(){[784,988,1175,988,784,988,1175,1568].forEach((f,i)=>beep(f,.35,i*.28))}
+async function say(text){
+ if(S.profile?.voice===false)return;
+ try{if(tts){await tts.speak(text,{language:'ar'});return}}catch(e){}
+ try{const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+
+/* ---------- alarm ---------- */
+let current=[],ringT=null,ringN=0;
+function showAlarm(list,test){
+ current=list;
+ $('alList').innerHTML=list.map(d=>`<div class="al-item"><div class="al-top${photoUrl(d.m)?' hasPic':''}">${medPic(d.m)}<div><h3>${esc(d.m.name)}</h3><div class="d">${esc([d.dose,d.m.note,'الساعة '+fmt12(d.t)].filter(Boolean).join(' · '))}</div></div></div><div class="foot">${test?`<button class="al-ok" id="endTest">إيقاف التجربة</button>`:`<button class="al-ok" data-take="${esc(d.key)}">✓ شربت الدواء</button><button class="al-later" data-snooze="${esc(d.key)}">ذكّرني بعد ١٠ دقائق</button>`}</div></div>`).join('');
+ if(test)$('endTest').onclick=()=>stopAlarm();
+ $('alarm').classList.add('on');
+ if(!ringT){ringN=0;const ring=()=>{chime();if(ringN++%4===0)say('حان وقت الدواء. '+current.map(d=>d.m.name+(d.dose?'، '+d.dose:'')).join('. و '))};ring();ringT=setInterval(ring,5000)}
+ document.title='🔔 حان وقت الدواء';
+}
+function stopAlarm(){$('alarm').classList.remove('on');clearInterval(ringT);ringT=null;current=[];document.title='منبه الدواء';try{tts?.stop();speechSynthesis.cancel()}catch(e){}}
+function updateAlarm(){
+ if(!S.ready)return;const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+ const due=dosesFor(now).filter(d=>{const st=status(d,now,now);if(st.s==='taken')return false;const diff=nm-mins(d.t);if(diff<0||diff>lateMin())return false;return !(snoozed[d.key]>Date.now())});
+ if(due.length){const k=due.map(d=>d.key).join();if($('alarm').classList.contains('on')&&current.map(d=>d.key).join()===k)return;showAlarm(due)}
+ else if(current.length&&current[0].key!=='test')stopAlarm();
+}
+
+/* ---------- tick ---------- */
+let lastMin='';
+function tick(){const n=new Date();$('clock').innerHTML=(n.getHours()%12||12)+':'+pad(n.getMinutes())+' <small>'+per(n.getHours())+'</small>';
+ $('date').textContent=n.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const m=hm(n);if(m!==lastMin){lastMin=m;render()}}
+setInterval(tick,1000);tick();
+
+}
+</script>
+</body>
+</html>
